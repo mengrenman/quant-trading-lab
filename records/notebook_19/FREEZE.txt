@@ -1,0 +1,27 @@
+Notebook 19, "Trades, Quotes and Prices in 2019": the freeze
+Recorded 2026-12-07T14:00:35+08:00, after the code had been tried on notebook 18's
+two exploration stocks (NVDA and CMCSA, 2019-03-27) and before it was run on INTC, CSCO, MSFT or AMZN.
+Each line is the SHA-256 of a cell's text (the notebook cell's source and a final newline).
+
+bfd30b95eede965aa2bee30fb6f921610998f59e1b8af6927c710a357e453fd4  01_setup.py
+b03312a2bd37e066f4d625acf3d27c5e1d80c3f0701671294eb345b77c024c6c  04_functions.py
+258b3d9ec482a43ab2e27a1c374f1957802fb2d0b1a0cd3d05f0bd7b242fcedc  06_measure.py
+bf1c2a9d73b3fc7d9787b9c00c406bac6c94250135446967fd647264aa6dc0ee  07_compare.py
+51a3866585c47c7e76b0bb7d04cfdf3e832d54e9b59480fcc080dbeb7929d6cd  08_figure.py
+3cb25dabd51b04597379ea59a87d1d11eb6311580f98d480c1b89a298a20da6f  11_second.py
+b4c9a918aaf939e1668eeecf6ca5449732cd9ecd9c2eda725533d03cfe4f4a2f  12_choices.py
+9792b4b1f6e77b9406e54d190e8d8c0bbc88211a0cf3388769dd3db4c4492d89  03_expectations.md
+
+Combined SHA-256 of the hashes above, in this order: 8c4b07da113188dff59eb99fb9887bbb6ebf81f6bc2d6eeb65bd9184655e0ea8
+One change after the freeze (2026-12-07, 14:02 +08:00): the first run stopped in the measuring cell on AMZN's
+first day, whose frames begin with an execution (at 09:30:00.001), because 04_functions.py asserted that every market
+order has a book row before it. The assertion was replaced: an order on the frames' first row is given no quotes.
+Such an order arrives an hour before the window and is in no figure. No figure of the four stocks had been printed or
+read when the change was made, and the exploration stocks' figures are the same before and after it.
+e84bbf578a7909310880404a9798d45664a05f9436e5ec9e26dc91004f1a044e  04_functions.py (after the change)
+
+One cell added after the run (2026-12-07, 14:20 +08:00), when reading its tables: 14_identity.py, which checks the
+identity that ties f to R+(1) - R-(1) on each stock-day and computes the f that the book's printed C(1), R+(1) and
+R-(1) imply. It judges nothing, and no other cell's output changed when it was added (the run before it and the run
+after it print the same lines, but for the seconds each stock-day took).
+2ac72ffe26dc29d89e5a97d1c3fa04e5430739a9e581e3333ba62acb407f9f90  14_identity.py (added)

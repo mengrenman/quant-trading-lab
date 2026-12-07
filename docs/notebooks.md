@@ -168,3 +168,15 @@ What must the simulator's model be to look like a real day? Its fitted `imbalanc
 Ten predictions written before any reported stock was read are judged a stock and a day, never counted across tests, and a verdict that sits on its line is said to.
 
 Two reviews of the first run found no error that changes a verdict; the frozen code's combined hash begins `2b220ac5`, and 17 of its 50 code cells were changed afterward in labels and drawing only, and `lob/ladder.py` was corrected after the third run (an execution with price was keyed at its own price and not at the level it took: ten printed counts of the reported stocks moved, and no rate, lift, R2, accuracy or verdict of a reported stock at any printed digit), as the notebook lists; the outputs it holds are the fourth run's. The freeze's manifest, the first run's notebook, the list of what changed after it and a script that checks them are in [`records/notebook_18/`](../records/notebook_18/).
+
+## 19. [Trades, Quotes and Prices in 2019](../notebooks/19_trades_quotes_and_prices_in_2019.ipynb)
+
+**Paper section or references:** Bouchaud, Bonart, Donier & Gould (2018), *Trades, Quotes and Prices*, chapter 11 and its Tables 11.1 and 11.2
+
+The lag-1 impact of market orders, measured as the book defines it (the spread just before an order; R(1), and R1(1) and R0(1) for the orders that do and do not empty the opposite best queue; Σ_R; the share that empty it; the count a day; C(1), R±(1) and f), on the four stocks the book's tables share with notebook 18 (INTC, CSCO, MSFT and AMZN), on notebook 18's two days, set beside the book's 2015 values. It checks the path from Nasdaq's messages to market orders and mid-prices against published measurements; it is a description and not a test. The book's own data (LOBSTER's sample for its readers) is not used: its terms keep it out of any repository.
+
+**It needs notebook 18's frames, which are not in the repository, and without them prints one line a cell and finishes. With them it runs in about 15 seconds, and `make notebooks` runs it.**
+
+The measurements are of the same kind and size as the book's, with nothing a wrong sign, unit or quote would give, and a second computation through `lob.feeds` agrees to the last digit; an order that empties the queue moves the mid by about what it did in 2015. The share of orders that empty the queue, R(1) and the count of market orders are higher on notebook 18's first day and nearer the book's on its second, and sign persistence is lower on every stock-day: two days cannot say whether the market changed or only the day. The book's f does not follow from its own C(1) and R±(1) by the definitions in its text (they give 1.088, 1.101 and 1.084 for INTC, CSCO and MSFT and 0.949 for AMZN, where it prints 0.61, 0.71, 0.56 and 0.57), so f is not compared. Seven expectations written before the four stocks were measured are judged one by one in its conclusions.
+
+The code was frozen before it met the four stocks (`records/notebook_19/FREEZE.txt`); one assertion was replaced and one check added after the first run, both listed there and in the notebook's limitations.

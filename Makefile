@@ -15,6 +15,9 @@ NOTEBOOKS ?= $(wildcard notebooks/*.ipynb)
 NB18 = notebooks/18_real_books.ipynb
 NB18_DATA ?= $(wildcard data/itch/derived/*/frames)
 NB18_TIMEOUT ?= 10800
+# Notebook 19 reads notebook 18's frames and takes about 15 seconds. In `notebooks` it runs only where they are there:
+# without them it would replace its stored outputs with a line for each cell. `notebooks-check` always runs it.
+NB19 = notebooks/19_trades_quotes_and_prices_in_2019.ipynb
 CHECKED = $(if $(NB18_DATA),$(filter-out $(NB18),$(NOTEBOOKS)),$(NOTEBOOKS))
 # quant-plots, the backtest figures notebook 10 draws (a sibling repository, installed editable)
 QUANT_PLOTS ?= ../../work/quant-plots
@@ -30,7 +33,7 @@ help:
 	@echo "make test-browser     drive the dashboard in Chrome (Playwright; not part of make check)"
 	@echo "make test-browsers    the same in Chrome, Firefox and WebKit (Safari's engine)"
 	@echo "make notebooks-check  execute every notebook into a temp dir (stored outputs untouched)"
-	@echo "make notebooks        re-execute every notebook but notebook 18 in place, refreshing stored outputs"
+	@echo "make notebooks        re-execute every notebook but notebook 18 in place (19 only with its data)"
 	@echo "make notebook-18      re-execute notebook 18 in place (needs data/itch/; about 50 minutes, five workers)"
 	@echo "make css              rebuild app/static/css/app.css after changing classes in the templates"
 	@echo "make css-check        fail if app.css is out of date with the templates"
@@ -65,7 +68,7 @@ notebooks-check:
 
 notebooks:
 	$(PYTHON) -m nbconvert --to notebook --execute --inplace \
-		--ExecutePreprocessor.timeout=$(NB_TIMEOUT) $(filter-out $(NB18),$(NOTEBOOKS))
+		--ExecutePreprocessor.timeout=$(NB_TIMEOUT) $(filter-out $(NB18) $(if $(NB18_DATA),,$(NB19)),$(NOTEBOOKS))
 
 # A real run of notebook 18, in place: every cell is kept with its output, an error in a cell is recorded in the
 # notebook and the run goes on (--allow-errors), and a cell may take three hours. Five workers, one thread each, as

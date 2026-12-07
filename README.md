@@ -4,7 +4,7 @@ Trading strategies, their execution and the market's microstructure, studied in 
 
 There is no price history to replay: a strategy's orders go into simulated order books, so it pays the spread and moves the price it trades at. Because the simulator knows the truth (each trade's real side, a hidden value, which books are really related), a claim can be checked against it. Notebooks 12 to 17 judge their results on seeds no setting was chosen on, and notebooks 16 to 18 write their predictions down before the run.
 
-Quant Trading Lab (called Limit Order Book Simulation until November 2026) is a pure-Python library (the package is still `lob`), a web dashboard and eighteen notebooks. It began as an illustration of the concepts in [Gould et al. (2013), *Limit order books*](https://doi.org/10.1080/14697688.2013.803148) ([arXiv:1012.0349](https://arxiv.org/abs/1012.0349)). The code is educational -- it is a teaching tool, not a production trading system.
+Quant Trading Lab (called Limit Order Book Simulation until November 2026) is a pure-Python library (the package is still `lob`), a web dashboard and nineteen notebooks. It began as an illustration of the concepts in [Gould et al. (2013), *Limit order books*](https://doi.org/10.1080/14697688.2013.803148) ([arXiv:1012.0349](https://arxiv.org/abs/1012.0349)). The code is educational -- it is a teaching tool, not a production trading system.
 
 ![The Trade view of the dashboard: candlestick chart with the user's fills marked, traded volume, order book ladder, market depth, recent trades, the user's P&L and a band of microstructure studies.](docs/images/ui_trade.png)
 
@@ -16,9 +16,9 @@ Quant Trading Lab (called Limit Order Book Simulation until November 2026) is a 
 - **Strategies**: pairs, stat-arb over many books, cross-sectional long/short portfolios, and merger and index arbitrage, each tested where the truth is known.
 - **Execution**: metaorder impact against a twin run, and resting orders in place of market orders.
 - **Microstructure**: order flow imbalance, VPIN, trade signing, order-to-trade ratios and resilience, as live studies and as notebook measurements.
-- **Nasdaq order books**: a converter reads them order by order, and [notebook 18](notebooks/18_real_books.ipynb) repeats notebook 14's measurements on five stocks on two days of 2019. The data is not in the repository.
+- **Nasdaq order books**: a converter reads them order by order. [Notebook 18](notebooks/18_real_books.ipynb) repeats notebook 14's measurements on five stocks on two days of 2019, and [notebook 19](notebooks/19_trades_quotes_and_prices_in_2019.ipynb) measures the impact of market orders on four of them as *Trades, Quotes and Prices* did in 2015. The data is not in the repository.
 - **The dashboard** (`app/`): five views, Trade, Analyze, Learn, Pairs and Stat-arb, with one simulation per browser session.
-- **Notebooks**: six walk through the paper section by section, and twelve go on to the studies above.
+- **Notebooks**: six walk through the paper section by section, and thirteen go on to the studies above.
 
 ## The dashboard
 
@@ -91,6 +91,7 @@ They build on each other; run them in order. Each row gives the question and wha
 | [16](notebooks/16_what_notebook_15_left_open.ipynb) | What Notebook 15 Left Open | Does reading deal news pay a pairs trader? At a true break chance of 0.20 the reader leads by +576 (se 116, 19 of 24 new seeds); at 0.40 it trails by -454 (se 153). The pair-choice gap did not replicate. |
 | [17](notebooks/17_resting_orders.ipynb) | Resting Orders | What does a lot cost when it rests? A resting one-lot order cost -0.221 a lot, a market order +0.989, in a market built to be kind to resting orders. |
 | [18](notebooks/18_real_books.ipynb) | Real Books | Which of notebook 14's findings appear on real books? Measurements only, no strategy and no backtest; needs Nasdaq files not in the repository. |
+| [19](notebooks/19_trades_quotes_and_prices_in_2019.ipynb) | Trades, Quotes and Prices in 2019 | Does the impact of a market order on four of notebook 18's stocks look as Bouchaud et al. measured it in 2015? Measured with the book's definitions and set beside its tables; needs notebook 18's files. The book's *f* does not follow from its own other columns. |
 
 ## Getting started
 
@@ -109,7 +110,7 @@ make serve                  # uvicorn on 127.0.0.1:8000
 
 # launch the notebooks
 jupyter notebook notebooks/
-make notebooks              # re-execute notebooks 01 to 17 in place
+make notebooks              # re-execute notebooks 01 to 17 in place, and 19 where notebook 18's files are
 make notebook-18            # needs Nasdaq files not in the repository; about 50 minutes
 
 # run the tests
