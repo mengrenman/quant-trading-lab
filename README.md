@@ -2,7 +2,7 @@
 
 Trading strategies, their execution and the market's microstructure, studied in simulated markets where the truth is known.
 
-There is no price history to replay: a strategy's orders go into simulated order books, so it pays the spread and moves the price it trades at. Because the simulator knows the truth (each trade's real side, a hidden value, which books are really related), a claim can be checked against it. Notebooks 12 to 17 judge their results on seeds no setting was chosen on, and notebooks 16 to 18 write their predictions down before the run.
+There is no price history to replay: a strategy's orders go into simulated order books, so it pays the spread and moves the price it trades at. Because the simulator knows the truth (each trade's real side, a hidden value, which books are really related), a claim can be checked against it. Notebooks 12 to 17 judge their results on seeds no setting was chosen on, and notebooks 16 to 19 write their predictions down before the run.
 
 Quant Trading Lab (called Limit Order Book Simulation until November 2026) is a pure-Python library (the package is still `lob`), a web dashboard and nineteen notebooks. It began as an illustration of the concepts in [Gould et al. (2013), *Limit order books*](https://doi.org/10.1080/14697688.2013.803148) ([arXiv:1012.0349](https://arxiv.org/abs/1012.0349)). The code is educational -- it is a teaching tool, not a production trading system.
 
@@ -110,7 +110,7 @@ make serve                  # uvicorn on 127.0.0.1:8000
 
 # launch the notebooks
 jupyter notebook notebooks/
-make notebooks              # re-execute notebooks 01 to 17 in place, and 19 where notebook 18's files are
+make notebooks              # re-execute notebooks 01 to 17 in place, and 19 where all its stock-days' frames are
 make notebook-18            # needs Nasdaq files not in the repository; about 50 minutes
 
 # run the tests

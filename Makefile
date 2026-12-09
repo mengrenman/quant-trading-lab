@@ -15,9 +15,14 @@ NOTEBOOKS ?= $(wildcard notebooks/*.ipynb)
 NB18 = notebooks/18_real_books.ipynb
 NB18_DATA ?= $(wildcard data/itch/derived/*/frames)
 NB18_TIMEOUT ?= 10800
-# Notebook 19 reads notebook 18's frames and takes about 15 seconds. In `notebooks` it runs only where they are there:
-# without them it would replace its stored outputs with a line for each cell. `notebooks-check` always runs it.
+# Notebook 19 reads notebook 18's frames of four stocks on two days and takes about half a minute. In `notebooks` it
+# runs only where the three frames files (messages, book, hidden) of all eight stock-days are there: without any of
+# them it would skip its measurements and replace its stored outputs. `notebooks-check` always runs it.
 NB19 = notebooks/19_trades_quotes_and_prices_in_2019.ipynb
+NB19_FRAMES = $(foreach d,03272019 07302019,$(foreach s,INTC CSCO MSFT AMZN,data/itch/derived/$(d)/frames/$(s)))
+NB19_FILES = $(foreach f,$(NB19_FRAMES),$(foreach n,messages book hidden,$(f)_$(n).parquet))
+NB19_DATA ?= $(wildcard $(NB19_FILES))
+IN_PLACE = $(filter-out $(NB18) $(if $(filter $(words $(NB19_FILES)),$(words $(NB19_DATA))),,$(NB19)),$(NOTEBOOKS))
 CHECKED = $(if $(NB18_DATA),$(filter-out $(NB18),$(NOTEBOOKS)),$(NOTEBOOKS))
 # quant-plots, the backtest figures notebook 10 draws (a sibling repository, installed editable)
 QUANT_PLOTS ?= ../../work/quant-plots
@@ -68,7 +73,7 @@ notebooks-check:
 
 notebooks:
 	$(PYTHON) -m nbconvert --to notebook --execute --inplace \
-		--ExecutePreprocessor.timeout=$(NB_TIMEOUT) $(filter-out $(NB18) $(if $(NB18_DATA),,$(NB19)),$(NOTEBOOKS))
+		--ExecutePreprocessor.timeout=$(NB_TIMEOUT) $(IN_PLACE)
 
 # A real run of notebook 18, in place: every cell is kept with its output, an error in a cell is recorded in the
 # notebook and the run goes on (--allow-errors), and a cell may take three hours. Five workers, one thread each, as

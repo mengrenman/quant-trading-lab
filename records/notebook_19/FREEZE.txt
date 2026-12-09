@@ -25,3 +25,34 @@ identity that ties f to R+(1) - R-(1) on each stock-day and computes the f that 
 R-(1) imply. It judges nothing, and no other cell's output changed when it was added (the run before it and the run
 after it print the same lines, but for the seconds each stock-day took).
 2ac72ffe26dc29d89e5a97d1c3fa04e5430739a9e581e3333ba62acb407f9f90  14_identity.py (added)
+
+Corrections and changes after the review (2026-12-07, 17:20 +08:00; records/notebook_19/REVIEW.md)
+Two statements above are wrong, and are left as written:
+- "No figure of the four stocks had been printed or read when the change was made." When the change was made, the
+  stopped run had printed no number of the four stocks, but its figure cell had drawn INTC's first-day panel (twelve
+  points with their intervals, without axis labels) before it stopped; it was not looked at. The change touches no
+  INTC order: of the eight stock-days, only AMZN's first begins with an execution.
+- "One cell added after the run (2026-12-07, 14:20 +08:00)". It was added by 14:05 +08:00: the run that first
+  executed it reached it at 14:05:29.
+After the review no measured value changed; the plot of section 3 lost its f points and the table's f / book columns
+went blank, and these cells changed:
+- 07_compare.py and 08_figure.py no longer set f over the book's f (the table leaves its ratio blank; the figure
+  draws no f), since section 4 shows the book's f cannot be compared.
+- 11_second.py and 12_choices.py: their opening comments were corrected (what the second computation checks; that
+  the book's Appendix A.1 most likely counts hidden shares in an order's size). Their code is as frozen.
+- 14_identity.py prints f and R+(1) - R-(1) to four decimals and sets the f implied by the book's printed columns
+  beside the printed f for all ten rows of Table 11.2, with its range over the rounding of the printed digits.
+- 08b_prices.py was added: each stock-day's mean mid over the stock's 2015 mean price (the book's Table A.1), AMZN's
+  figures in basis points of price, and the sample's orders in each half hour.
+6fea8f8f2142644ddcf71a1477d097ef56d949eeaec039dbaa1007ee305c2157  07_compare.py (after the review)
+6d95ceb227ac39c28ca11f5fa75b0cf34b8323940f856c8ed7916f3642c27f21  08_figure.py (after the review)
+45e45589de7c4c7951227e39bf64a68a8a3252734a08696529d50112c28f1837  11_second.py (after the review)
+3992b051f5fcd4ee6df40cd1c26bc47c018ce358f19fe407ad3c912f643b8456  12_choices.py (after the review)
+de9a2036c51cdbe93319d81ae29a3287f6247fc75f84e17cadd569c5639e086d  14_identity.py (after the review)
+9c80fb03eb05b7707d2e385bfeb33432309179f81156a0ce7b1a6b44eb5a8d83  08b_prices.py (added after the review)
+01_setup.py, 04_functions.py (as after the change above), 06_measure.py and 03_expectations.md are unchanged.
+(The combined hash near the top is the SHA-256 of the eight hex digests listed above it there, the frozen cells',
+concatenated in that order with nothing between them.)
+Corrected 2026-12-09 after a second review (records/notebook_19/REVIEW.md): the line beginning "After the review" first
+said "no figure changed", which read as if the plot had not changed. No code cell and no hash changed then; only the
+notebook's markdown cells did.
